@@ -1,0 +1,628 @@
+1.2Statement of the Problem
+The growing frequency and concomitant sophistication of cyber security attacks seriously threaten the integrity of computer networks. With this phenomenon, then, use of internet by government, companies and private individuals having several data connections and device sharing are in danger. The use of Internet of Things (IoT) for high-impact service data transmission for integrity is not guaranteed, because of data corruption caused by the malicious hackers on the internet. These attacks can be found on computer systems, websites, and databases. They happen at alarming rate and modes of operation kept on changing.
+1.3Aim and Objectives of the Study
+The aim of this thesis is to develop an AI-powered model for the detection of cyber security attacks using predictive analytics. The objectives are to:
+Create a module that analyze an Ai-powered detection model for cyber security attacks  
+Evaluate the performance of Ai-powered model 
+Extract the model rules for cyber security.
+2.5Gap in Literature
+After an exhaustive review of related works by renowned scholars in computing and Cyber security, this work has chosen to adopt the work of (Halbouni et al., 2022) who developed a hybrid machine learning model comprising of CNN-LSTM for detection of cyber-attack. Then application of Ai-powered model mechanism will enhance the timely detection and mitigation of the network from the cyber security attackers. The CNN-LSTM performed considerably well, although, with some notable limitations such as high dimensionality, overfitting, data noise, redundant and irrelevant features, and interpretability. We intend to bridge the gap and improve the performance of the model by incorporating an AI-Powered Detection Model for computer network attacks using predictive analytics. 
+This research identifies the need to step up current cyber security models, mainly by enhancing detection efficiency and accuracy in cyber-attack prediction using AI-Powered Detection Model or Mechanism. With the involvement of AI into the cyber security system, it will no longer be stressful because what could have been done by human manually can now be done by the AI technology at less time and incidents involving. Ordinarily, physical action that could not be detected by human intervention is also easily detected by AI at faster time, so that proactive counter intervention will easily be mitigated.
+CHAPTER THREE
+METHODOLOGY AND SYSTEM ANALYSIS
+3.1Methodology 
+The methodologies used are OOADM (Object Oriented Analysis and Design Methodology) in conjunction with CRISP-DM (Cross Industry Standard Process for Data Mining (CRISP-DM). The OOADM was employed to understand, represent, and construct the suggested systems as a group of interdependence classes and objects through the following steps: planning, designing, coding, testing and deploying while CRISP-DM (Cross Industry Process Model for Data Mining) methodology follows a goal-oriented approach. It is an established approach that continues to be widely acknowledged in data mining projects, through data mining algorithms    (Brzozowska et al., 2023).
+Methodology reveals how a researcher obtains results for study (Negou et al., 2023).
+Knowledge Discovery in Database (KDD and KDDS), and Cross Industry Standard Process for Data Mining (CRISP-DM) as suitable methodology for any project.
+This research work leveraged the CRISP-DM (Cross Industry Process Model for Data Mining) methodology, which follows a goal-oriented approach. It is an established approach that continues to be widely acknowledged in data mining projects, through data mining algorithms    (Brzozowska et al., 2023). CRISP-DM was published in 1999 to standardized data mining processes across industries and has become the most common methodology for data mining analytics, and data science projects. 
+             Fig 3.1   Phases of the CRISP-DM process model. Source (Brzozowska et al., 2023
+The sequence of the phases is not rigid, rather, it is a flexible model – moving back and forth between difference phases is always required. The outcome of each phase determines which specific phase task should be performed next. The arrows indicate the most important and frequent dependencies between phases. 
+In the first phase, business understanding, attention was dedicated to developing relevant and reliable understanding of the needs and requirements of the project. At the end of this phase, our problem statement and initial project plan was handy.
+The next phase, data understanding enables us to comprehend the characteristics and nature of our datasets. This phase commences with the data collection phase. The UNSW-NB15 dataset will be collected and studied to understand the distribution, correlation, and significance of the features. After comprehending the dataset, the data preparation phase is launched and comprises the carrying out of these techniques: Data cleaning, normalization, and feature extraction that would result in a final dataset that the PCA-CNN-LSTM model would consume.
+The modeling phase involves developing PCA, CNN, and LSTM model using the final dataset. PCA reduces dimensionality, CNN captures spatial features, and LSTM learns temporal dependencies. The model is evaluated using metrics like accuracy, precision, recall, and FI-score. The model is deployed into a real-time network monitoring system, handling live data streams and generating alerts for anomalies or intrusions.
+HYBRID DEVELOPMENT METHODOLOGY (OOADM + CRISP-DM)
+The hybrid methodology combines the working techniques of the two methodologies –  OOADM + CRISP-DM. The combination of these two methodologies produced better and enhanced modeling phases of PCA, CNN, and LSTM workability to generate alerts signaling anomalies or intrusion. The application of Hybrid model of Halbouni et al (2022) on these two combined methodologies produces an excellent monitoring security system. When PCA, CNN, and LSTM are applied together, there is timely security alert notification against the network intruders or malicious hackers.
+Leveraging the CRISP-DM (Cross Industry Process Model for Data Mining) methodology, which follows a goal-oriented approach. It is an established approach that continues to be widely acknowledged in data mining projects, through data mining algorithms    (Brzozowska et al., 2023).
+Fig.3.2  Source (Brzozowska et al., 2023).
+ 3.2Analysis of the Existing System
+The existing systems CNN-LSTM which are the model of (Halbouni et al., 2022) is a hybrid model that addresses the challenges of the traditional machine learning-based Intrusion Detection Systems (IDS) that faced limitations such as low precision, high false alarm rates, and inability to detect complex and evolving threats by leveraging the strength of both CNN and LSTM. Methodology of this system includes:
+Data Preparation: The system used three datasets: CIC-IDS2017, UNSW-NB15, AND WSN-DS, which include both benign and malicious traffic records. These datasets were selected for their comprehensiveness and updated nature, covering a wide range of attack types.
+Model Structure:
+CNN-layer: Extracts spatial features from network traffic data.
+LSTM layer: Extracts temporal features, addressing the sequential nature of network traffic. Batch Normalization and Dropout: These techniques are used to improve the model’s generalization and prevent overfitting.
+The model combines three layers of CNN-LSTM followed by fully connected layers for classification.
+Evaluation Metrics: The system was evaluated using accuracy, precision, detection rate, FI-score, and false alarm rate (FAR). The effectiveness of the model is determined using confusion matrices and performance metrics across binary multiclass classification scenarios.
+Results: The hybrid CNN-LSTM model demonstrated superior performance compared to standalone CNN and LSTM models. The model achieved high accuracy rates of 99.64% and 99.67% for binary classification on CIC-IDS2017 and WSN-DS datasets, respectively. Precision, detection rate, and FI-scores were also significantly high, indicating the model’s robustness in detecting various types of network attacks.
+Despite some challenges in detecting specific types of attack (e.g, web attacks and worms), the overall detection rate and FAR were encouraging. The study found that increasing the number of epochs and using K-Fold cross-validation improved the model’s performance initially before it stabilized. 
+3.2.1Challenges of the Existing System
+Considering the favorable results of the hybrid CNN-LSTM Intrusion Detection System (IDS), certain possible flaws can be rectified and enhanced through the integration of Principal Component Analysis (PCA) into the system. Principal Component Analysis (PCA) is a statistical method employed for reducing dimensionality while preserving substantial information. Incorporating PA can improve the CNN-LSTM IDS in diverse ways.
+1. High Dimensionality and Complexity: The datasets employed for intrusion detection, including CIC-IDS 2017, UNSW-NB15, and WSN-DS, frequently exhibit high dimensionality and complexity. This may result in prolonged calculation durations and heightened resource use during model training and inference. The application of PCA facilitates the reduction of the dataset’s dimensionality. This reduction in complexity enhances the management of computational resources and improves the training process while preserving essential aspects for attack detection.
+2. Overfitting: High dimensional data may lead to overfitting, wherein the model captures the noise and intricacies of the training data rather than the fundamental pattern. This results in suboptimal performance on unobserved test data. PCA mitigates overfitting by decreasing the number of features. Reduced features mean a simpler model that is less likely to overfit the training data, thereby optimizing generalization and performance on new and unseen data. 
+3. Redundant and irrelevant Features: Datasets may include superfluous or extraneous features that do not substantially aid in attack detection, thus suppressing the model and resulting in diminished learning efficiency. PCA eliminates redundancy and enhances the model’s learning efficiency and effectiveness by transforming data into a set of orthogonal (uncorrelated) principal components, thereby concentrating on the most valuable aspects.
+4.  Data Noise: Noise in high dimensionality data can negatively impact model performance, resulting in increased false alarm rates and diminished detection accuracy. PCA can eliminate noise by projecting data onto a subspace that encapsulates the most substantial variation, hence augmenting the signal-to-noise ratio and raising detection capacity.
+5.  Model Training Duration: Training deep learning models on high dimensionality data can be laborious and resource intensive. Employing PCA to reduce dimensionality saves training duration and computational burden. This increase in efficiency is especially advantageous for real-time applications where prompt detection is essential.
+6.  Interpretability: The presence of several features complicates the comprehension of each feature’s contribution to the model’s predictions, hence diminishing the model’s interpretability.   PCA reduces information into fewer principal components, facilitating a clearer comprehension of the data structure and the determinants influencing the model’s conclusions, thus maximizing interpretability.
+3.2.2Architecture of the Existing System
+The Architecture of the CNN-LSTM model for network intrusion detection system is designed to leverage the strength of Convolutional Neural Network (CNN) and Long Short-Term Memory (LSTM) networks.
+INPUT LAYERCNNLSTMOUTPUT LAYER
+INPUT LAYER
+CNN
+LSTM
+OUTPUT LAYER
+   
+Fig 3.3   Block Diagram Processes of the Existing System
+3.3 Analysis of the Proposed System
+The overall flow of the proposed system is shown in figure 3.3. Considering the imbalance of the network traffic data and the complexity of the features, the UNSW-NB15 dataset is subjected to normalization and other preprocessing steps. The feature attributes in the dataset are digitized and normalized and to obtain a standardized dataset, and then each network data is turned into two-dimensional matrix, to be converted into the input format of CNN model. Due to the intricate nature of network traffic data, a deep hierarchical network model is employed, utilizing CNN and LSTM, to extract spatial and temporal features. This is done to enhance the accuracy of classification. Right after the training process, a well-performing model is obtained, which is then utilized to classify the test set, resulting in exceptional classification outcomes.
+3.3.1 Architecture of the Proposed System
+The architecture of the proposed system, which is the PCA-CNN-LSTM model integrates Principal Component Analysis (PCA) with the CNN-LSTM framework to enhance the feature extraction and dimensionality reduction process. Figure 3.3 below shows the general structure of the system. This architecture combines the strength of PCA for feature reduction, CNN for spatial feature extraction, and LSTM for temporal analysis, making it effective for network intrusion detection.
+Figure 3.4  Architecture of the Proposed System
+3.3.1 Input Layer
+The Input Layer is the channel through which network traffic data enters the network to detect the incoming data to be blocked.
+3.3.2 Principal Component Analysis (PCA)
+PCA is a dimensionality reduction method utilized for high-dimensional datasets to preserve the most significant characteristics while minimizing redundancy and noise. In the PCA-CNN-LSTM model, PCA enhances computational efficiency by transforming the data into lower-dimensional space while retaining 93% of the variance.
+Component of PCA in the Model:
+1. Standardization – Adjust data to achieve a mean zero and a variation of one.
+2. Covariance Matrix Computation – discerns correlations among features.
+3. Projection onto Principal Components – Converts data into a diminished dimensionality
+4. Explained variation Ratio – Accesses the proportion of variation retained by each    
+    component.
+Impacts of PCA on PCA-CNN-LSTM model:
+1. Reduces dimensionality, enhancing computing efficiency
+2. Eliminates redundant features, mitigating overfitting.
+3. Preserves critical patterns, enhancing the efficiency of CNN-LSTM processing.
+4. Improves model generalization, hence enhancing classification precision.
+Employing PCA prior to CNN-LSTM enhances model performance and accelerates training while preserving high accuracy in anomaly detection.
+3.3.3 Convolutional neural network (CNN)
+CNN is responsible for spatial feature extraction in network traffic data. The convolutional layer detection patterns within the dataset, while pooling layers reduce dimensionality and enhance computational efficiency.
+Convolutional Layers: First layer with 64 filters (kernel size =3) and second layer with 128 filters for deeper feature extraction.
+Activation Function (ReLu) – Incorporates non-linearity (activation = ‘relu’).
+MaxPooling Layers: Reduce feature map size while retaining the most prominent characteristics.
+Dense Layers: Transform extracted features into a format suitable for LSTM processing. The CNN facilitates the efficient identification of attack patters prior to inputting sequences into the LSTM. By leveraging CNN, the model captures spatial dependencies, improving intrusion detection in network security.
+3.3.4 Long short-term memory (LSTM)
+LSTM is used for temporal sequence learning, helping the model analyze time-dependent network behavior. The LSTM layers capture long-term dependencies, enabling better anomaly detection.
+Elements of LSTM within the Model
+LSTM layers: The first LSTM layer has 100 units and retains sequential dependencies; the second LSTM layer has 50 units and finalizes feature extraction.
+Dropout Layers: Applied to prevent overfitting by randomly deactivating neurons during training.
+Final Dense Layer: A fully connected layer with a sigmoid activation function for binary classification.
+LSTM ensures that the model learns from past patterns in network traffic, making it more robust against growing cyber threats. It enhances anomaly detection precisely through the analysis of sequential relationships.
+3.3.6USE CASE
+The use case follows the network sensor, Security Administrator, Security analyst, and Prediction dashboard where likely or unlikely expectations of cyber security model attacks are predicted and how to apply AI to the system.
+3.3.5Data Flow Diagram (level 1)
+A data flow diagram is a visual representation of the flow of data through an information system or business process. It uses graphical symbols to illustrate the paths, processes and storage repositories for data from the point it enters a system until it exits.
+Fig 3.6   The data flow diagram of the new system
+3.3.5 System requirements
+To attain maximum efficiency, the effective implementation of the system required the provision of accurate hardware and software configurations. The requisite requirements are comprehensively outlined below.
+1. Hardware Requirements
+An Intel Core i7 a high-performance central processing unit (CPU) is required to effectively
+Manage data preparation and model training. 
+Adequate memory capacity of 16 GB RAM is necessary to effectively handle extensive datasets and mitigate any bottlenecks during the processing phase.
+-High speed storage (500 GB SSD) for rapid retrieval of data and model files,
+To enhance the performance of deep learning activities, especially during the training phase, Laptop, Printer and External Storage for backup.
+2. Software Requirements
+Operating System: A robust and compatible operating system, such as Windows 10, that offers a dependable foundation for the purpose of software development and deployment.
+Python version 3.8 or higher version has been selected as the best programming language for this project due to its comprehensive library support and seamless integration capabilities with other tools.
+The utilization of development tools such as PyCharm, Visual Studio Code, and Jupyter.
+Notebook/Lab facilitates efficient coding, debugging, and interactive analytic operations.
+Important Libraries: NumPy, pandas, scikt-learn, TensorFlow, Keras, Matplotlib, and Seaborn are utilized for different phases of data processing, model construction, and result visualization.
+Word processor: Microsoft word
+3.3.6 Functional Requirement
+The proposed model combines three machine learning techniques: Principal component analysis (PCA), Convolutional neural network (CNN), and long short-term memory (LSTM) networks. Each of these components provides a specific function in feature extraction and sequence modeling. The functional requirements for building the model were based on the roles of each component. Here is the breakdown of the functional requirements.
+(i) Data Preprocessing and Dimensionality Reduction
+PCA is used to reduce the dimensionality of the input data and computational complexity while retaining the relevant features. Therefore, it requires the following:
+High-dimensional input data: A dataset with many features that can be reduced to a lower dimensional space.
+Data normalization/scaling: Data must be normalized or standardized before PCA is applied, to guarantee that all the features contribute equally.
+Component Selection: This is required to specify the number of principal components to retain based on desired dimensionality or variance.
+(ii). Feature Extraction
+Convolutional Neural Network requires the following to carry out spatial or temporal feature extraction from the processed data.
+Convolutional Layers for defining the size and number of filters to capture patterns.
+Pooling Layers are required to reduce the spatial size of the representation and to control overfitting.
+Input compatibility is required to make sure that the data reduced by the PCA is reshaped in a proper way for CNN input.
+(iii) Temporal Feature Learning
+Long short-term memory (LSTM) is considered to model sequential dependencies associated in time-series data, making it effective time-dependent activities. The functional requirements are as follows.
+Sequential data is needed to receive input data in a sequence and to capture temporal pattern. LSTM layers for defining the number of LSTM cells and their units to retain log-term dependencies.
+Training Stability: Employ techniques such as gradient clipping and dropout to mitigate problems like vanishing gradients and overfitting.
+Return sequence option ensures that the output of LSTM layers returns sequence for the next layer if multiple layers are stacked.
+(iv) Model Integration
+Data flow: The PCA output must be inputted into CNN as input for feature extraction and then the CNN is fed into the LSTM as input for sequence learning.
+Compatibility: Appropriate data reshaping is required at each phase (from PCA to CNN and from CNN to LSTM) to make sure that the data conforms to the expected input dimensions.
+Loss functions and Optimization is required for model training by defining proper loss function and optimization algorithm.
+Output Layer: The final output layer must correspond to the specific task (example, softmax classification or linear for regression).
+(v) Training and Evaluation
+Train/test split: data should be properly split into training, and test set.
+Metrics: This is required to track performance metrics like accuracy, precision, recall etc. depending on the problem type. 
+Batch Processing is needed to implement mini-batch training for efficiency. Early stopping and model check pointing is necessary for preventing overfitting and to save the best model during training.
+The PCA-CNN-LSTM model integrates the above elements to ensure that the model can take care of complex, high-dimensional, and time-dependent data.
+3.3.7 Non-functional requirement
+In a model integrating PCA, CNN and LSTM, non-functional requirements (NFRs) generally pertain to quality attributes that influence system performance, maintainability, and usability. The following are essential non-functional requirements pertinent to PCA-CNN-LSTM model.
+(i). Performance: The combination of CNN AND LSTM models necessitates substantial processing resources, so optimizing efficiency is very important. Research indicates that the CNNs improve efficiency through effective feature extraction, but PCA diminishes dimensionality, hence reducing computing expenses without significantly sacrificing accuracy.
+(ii) Scalability: Scalable systems are necessary for extensive data or real-time applications. The CNN-LSTM model is frequently employed in industrial applications for high dimensional time-series data, demonstrating adaptability with large datasets through the utilization of PCA for dimensionality reduction.
+(iii) Reliability and Accuracy: Ensuring dependability, especially in predictive tasks, is crucial for CNN-LSTM models, particularly when managing noisy or irrelevant data. Hybrid models using PCA and CNN-LSTM improved accuracy and resilience in predictions across various domains, including load forecasting and anomaly detection.
+(iv) Adaptability: The capacity to accommodate many data kinds and dimensions is essential. The integration of PCA and CNN-LSTM enhances the model’s ability to adapt to dynamic and non-stationary data, proving advantageous in domains like speech recognition and time-series forecasting.
+(v) Maintainability: Non-functional requirements for maintainability encompass modular designs that facilitate the independent updating of components, such as the interchange of various feature extraction methods or dimensionality reduction approaches. Research highlights the utilization of CNN and LSTM within modular frameworks to enhance maintainability and adaptability for potential enhancements.
+3.4Data Understanding
+Secondary data is used to develop and test a solution to the research problem. The dataset used was the UNSW-NB15 dataset. The UNSW-NB15 dataset is derived from 100 GB of both regular and contemporary attack traffic. It was retrieved by researchers at the Australian Center for Cyber Security (ACCS) utilizing the IXIA tool (Moustafa and Slay, 2021). The UNSW-NB15 dataset comprises 2.5 million data records, encompassing a single normal class and nine attack classes: Analysis, Backdoor, DoS, Exploits, Fuzzers, Generic, Reconnaissance, Shellcode, and Worms.
+The dataset comprises 49 attributes that can be categorized into six groups: flow attributes, fundamental attributes, content attributes, temporal attributes, supplementary general attributes, and labeled attributes. The data has been collected from MSD (Microsoft Corporation) (Microsoft Security Bulletin). Below are the 49 features of the dataset, the name, type, and the description of each feature.
+No.,Name, Type, Description
+1,srcip,nominal,source IP address
+2,sport,integer,Source port number
+3,dstip,nominal,Destination IP address
+4,dsport,integer,Destination port number
+5,proto,nominal,Transaction protocol
+6,state,nominal,”Indicates to the state and its dependent protocol, e.g ACC, CLO, CON, ECO,ECR,FIN,INT,MAS,PAR,REQ,RST,TST,TXT,URH,URN, and (-) (if not used state)”
+7,dur,Float,Record total duration
+8,sbyte,Integer,Source to destination transaction bytes
+9,dbytes, Integer,Source to destination transaction bytes
+10,sttl, Integer,Source to destination time to live value
+11,dttl,Integer,Destination to source time to live value
+12,sloss,Integer,Source packets retransmitted or dropped
+13,dloss,Integer,Destination packets retransmitted or dropped
+14,service, nominal,”http,ftp,smtp,ssh,dns,ftp-data,irc and (-) if not much used service”
+15,Sload,Float,Source bits per second
+16,Dload,Flot,Destination bits per second
+17,Spkts,integer,Source to destination packet count
+18,Dpkts,integer,Destination to source packet count
+19,swin,integer,Source TCP window advertisement value
+20,dwin,integer,Desination TCP window advertisement value
+21,stcpb,integer,Source TCP base sequence number
+22,dtcpb,integer,Destination TCP base sequence number
+23,smeansz,integer,mean of the ?ow packet size transmitted by the src
+24,dmeansz,integer,mean of the ?ow packet size transmitted by the dst
+25,trans_depth,integer,Represents the pipelined depth into the connection of http request/response transaction
+26,res_bdy_len,integer,Actual uncompressed content size of the data transferred from the server’s http service
+27,Sjit,Float,Source jitter (msec)
+28,Djit,Float,Destination jitter (msec)
+29,Stime,Timestamp,record start time
+30,Ltime,Timestamp,record last time
+31,Sintpkt,Float,Source interpacket arrival time (msec)
+32,Dintpkt,Float,Destination interpacket arrival time (msec)
+33,tcprtt,Float,”TCP connection setup round-trip time,the sum of ‘synack’ and ackdat’”.
+34,synack,Float,”TCP connection setup time, the time between the SYN and the SYN_ACK packets”
+35,ackdat, Float,”TCP connection setup time, the time between the SYN and the SYN_ACK packets”
+36,is_sm_ips_ports,Binary, “If source (1) and destination (3) IP addresses equal and port numbers (2)(4) equal then, this variable takes value 1 else 0”
+37,ct_state_ttl,integer,No, for each state (6) according to specific rang of values for source/destination time to live (100 (11)
+38,ct_flw_http_mthd,integer, No of flows that has methods such as Get and Post in http service.
+39,is_ftp-loign, Binary,If the ftp session is accessed by user and password then else 0.
+40,ct_ftp_cmd,integer,No of flows that has a command in ftp session
+41,ct_srv_src,integer, No of combinations that contain the same service (14) and source address (1) in 100 connections according to the last time (26)
+42,ct_srv_dst,integer,No of cnnections that contain the same service (14) and destination address (3) in 100 connections according to the last time (26).
+43,ct_dst_ltm,integerNo of connections of the same destination address (3) in 100 connections according to the last time (26).
+44,ct_src,ltm,integer,No of connections of the same source address (1) in 100 connections according to the last time (26).
+45,ct,src_dport_ltm, integer, No of connections of the same source address (1) in the destination port (4) in 100 connections according to the last time (26)
+46,ct_dst_sport_ltm,integer,No of connections of the same destination address (3) and the source port (2) in 100 connections according to the last time (26).
+47,ct_dst_src_ltm, integer, No of connections of the same source address (1) and the destination (3) address in 100 connections according to the last time (26).
+48,attack_cat,normal,”The name of each attack category. In this data set, nine categories e.g., Fuzzers, Analysis, Backdoors, DoS Exploits, Generic, Reconnaissance, Shellcode and Worms”
+49,Label, binary,0 for normal and 1 for attack records.
+3.5Data Preparation
+This involves the procedure and methods employed for the data preparation process, and its output is a dataset that is clean and complete (Albahra et al., 2023). Data preprocessing steps include the following:
+1. Load Dataset: The datasets utilized were openly accessible. The information is recorded in a Comma-Separated value (CSV) file using the Packet Capture (pcap) format
+The 45 features of the loaded dataset are explained below.
+i. id: an identified column with int64 datatype. This is integer 64 bits long.
+ii. dur: duration of the session with float 64 datatype. This is float point number that is 64 long.
+iii. proto: the protocol type – TCP and UDP are the values. This is of the object data type.
+iv. service: states the type of network service the packet is running on – value include HTTP and FTP and is of the object datatype.
+v. state: this is the statues of the session, measured as an object datatype
+vi. spkts, dpkts: the number of packets sent and received in bytes, stored as an integer datatype with 64bits.
+vii. rate, sttl, dttl: rate of data transfer, sender’s TTL and destination’s TTL
+viii. sload, dload: sender and destination load, as floating point integer with 64 bits length.
+ix. sloss, dloss: sender and destination packets loss
+x. sinpkt, dinpkt, sjit, djit: sender and destination inter packet arrival times and jitter.
+xi. attack_cat: the category of attack on the network
+xii. label: the label for the classification of the entries.
+2.   Data encoding: This stage is accountable for encoding labels in datasets. Working with a deep neural network entails working with numerical values. The labels in each dataset are categorized. The categorical features must be encoded to ensure that the models can interpret them. We utilized the One-Hot encoder since none of the categorical features are ordinal. This involved transforming the values from ‘benign’ or ‘malicious’ to their corresponding numerical representations.
+3.  Data normalization: This preprocessing method is employed to enhance the performance of features that fall within a specific range. The variability of the data obtained from the CSV file, characterized by varying standard deviations and means will have an effect on the efficiency of learning.
+5.   Data Splitting: The datasets for our model have been partitioned into an 80% training set and a 20% testing set. Furthermore, we partition the training set into separate training and validation sets to fine-tune the hyper parameters throughout the training process, hence enhancing then performance of the model.
+3.6Modeling
+Classification models were used from the data library scikit-learn in python. The models that were compared were LSTM, CNN, CNN-LSTM and PCA-CNN-LSTM.
+CNN-LSTM
+This hybrid model combines and LSTM (Long Short-Term Memory) network with a CNN (Convolutional Neural Network). The hybrid LSTM-CNN model is structured to capture both temporal and spatial patterns in network data sequences for intrusion detection.
+1. Model Architecture
+The hybrid LSTM-CNN model is defined, which leverages the sequential nature of LSTMs for time-series data, combined with the spatial feature extraction capabilities of CNNs.
+LSTM Layer: The first Layer is an LSTM with 100 units. LSTMs are used here to capture temporal dependencies in the sequence data (e.g., network traffic over time).
+Return-Sequences = True is specified to allow the output of this LSTM to be passed on the next layer as a sequence, useful for subsequent layers in a sequence-based model.
+Dropout Layer: A dropout layer with a rate of 0.5 is added after the LSTM to reduce overfitting by randomly setting 50% of the unts to zero during training.
+Conv ID Layer: A 1-dimensional convolutional layer with 64filters and a kernel size of 2. The ReLu activation function is used here, which introduces non-linearity. This layer processes the sequential data to identify patterns with a local context, capturing correlations among consecutive elements in the sequence.
+MaxPooling ID layer: This layer reduces the dimensionality of the data by taking the maximum value within each pool. A pool size of 2 is specified, which reduces the output size, contributing to computational efficiency and emphasising the most prominent features.
+Flatten Layer: Flattens the output from the previous layer, converting it to a ID vector to feed into the Dense layers.
+Dense Layers: A fully connected (Dense) layer with 100 units and ReLu activation extracts higher-level features.
+Another dropout layer is added with a rate of 0.3 to further prevent overfitting.
+The output layer is a Dense layer with a single unit and sigmoid activation, producing a probability output for binary classification.
+2. Model Compilation
+The model is compiled with the following:
+Adam Optimizer: A variant of stochastic gradient descent that adapts learning rates for each parameter, used with a reduced learning rate of 0.0001 for stability.
+Binary Cross-Entropy Loss: Suitable for binary classification, it measures the divergence between predicted probabilities and the actual binary labels.
+3. Model Training
+Epochs and Batch Size: The model trains for a maximum of 10 epochs, with  batch size of 64, allowing moderate computational efficiency without overloading memory.
+4.Theoretical Background and Justification
+The hybrid model approach leverages:
+Temporal Pattern Recognition with LSTM: LSTMs capture dependencies overtime, which is ideal for data like network traffic, where anomalies may follow patterns.
+Local Features Extraction with CNN: Convolutional layers detect spatial features, which can enhance the model’s ability to recognize specific patterns in data sequences (e.g., packets in network traffic).
+Dropout for Regularization: Helps mitigate overfitting by forcing model to learn redundant paths for feature extraction.
+This combination is valuable in scenarios like intrusion detection, where the time-ordered structure and local pattern of network data help in distinguishing normal traffic from anomalies or attacks.
+3.7Evaluation
+An evaluation metric is a tool that measures the performance of a classifier. Different metrics evaluate different classifier. Therefore, choosing the right metric is very important depending on the goal of the project.
+Evaluation metrics assess the generalization capability of a trained classifier when applied to a data. Furthermore, they serve as metrics for model selection, namely, to identify the optimal classifier among various trained classifiers. They may also be employed to identify the best solution from all generated alternatives throughout the categorization training process. The evaluation of the optimal solution in binary classification is determined by the confusion matrix.
+Table 4.1: Confusion Matrix
+                                               Actual Positive Class                      Actual Negative Class
+Predicted Positive Class        True Positive (TP)                           False Positive (FP)
+Predicted Negative Class       False Negative (FN)                        True Negative (TN)
+TP and TN represent the count of accurately classified instances, whereas FP and FN indicate the count of misclassified instances. In the dataset, TP signifies the correct classification of a computer as having an anomaly, while TN indicates the correct classification of a computer as not having anomaly. FP refers to a situation where a computer is incorrectly classified as having an anomaly when it does not. FN indicates a scenario where a computer is incorrectly classified as not having an anomaly when it does. Various commonly utilized metrics can be derived from the confusion matrix. Accuracy compares the true labels and predicted labels to determine the overall percentage of correct predictions.
+     Number of Correct Predictions
+Accuracy= 
+     Total number of predictions
+Recall measures how well the model identifies positive instances for each class.
+Recall  =           True Positive
+  True Positives + False Negatives
+Precision measures the accuracy of positive predictions from the total predicted patterns in a positive class.
+Precision =          True Positive
+      True Positives + False Positives
+F1-score is the harmonic-mean of precision and recall, balancing the two metrics:
+F1-Score = 2 x Precision x Recall
+ Precision + Recall
+Accuracy serves as a common evaluation metric for binary classification; however, it yields less distinct and discriminable values and may exhibit bias towards majority class data. In anomaly detection research, the recall score is essential for reducing false negatives and identifying the optimal model. The F1 score offers a balanced perspective by integrating both precision and recall metrics.
+3.7.1Models Comparison
+In this research, comparative study is conducted across few classifier models for anomaly detection using a one class approach and a single data set sourced from a public dataset repository. It is expected that different studies will have different results since then approaches and features selection methods are different.
+To compare the different models used in this study, we used the confusion matrix, Accuracy, precision, recall, F1-score. A one class approach was also used to improve the accuracy of prediction and based on the models selected for the work.
+Table 4.2Comparison of evaluation metrics
+S/No
+Models
+Accuracy
+Recall
+Precision
+F1-Score
+1.
+CNN
+68.15%
+100%
+68.18%
+81.06%
+2
+LSTM
+68.15%
+100%
+68.15%
+81.06%
+3
+CNN-LSTM
+92.26%
+97.36%
+94.40%
+95.85%
+4
+PCA-CNN-LSTM
+95.38%
+97.14%
+96.12%
+96.63%
+3.8Deployment
+The Development phase is a working model that can detect whether a compiler network is with any intrusion. Suitable model will be provided, which will fit the business requirements that a business can understand and deploy. To aid in the fight against cyber threats, the following recommendations will be given to companies.
+1The best model suggested based on the recall scores obtained.
+2The most important features are obtained
+3The best split of the data is recommended for training and testing data.
+4A recommendation is made as to which deep learning method would be the best.
+The above recommendation can assist any organization to create their own predictive model. This research provides a basis to which a company can build an adequate AI-powered detector for their intrusion detection system. It is hoped that once this is achieved to a certain stage of accuracy, the negative collision of cyber- attacks will be mitigated and even eliminated.
+3.9EXPECTED RESULTS
+At the end of the work, it is expected that our research initiative effectively devised and verified an AI-powered model framework that substantially improves the detection of cyber security attacks. These findings highlight the significance of ongoing innovation in the field of cyber security, especially in the view of the increasing complexity and prevalence of cyber threats. The proposed hybrid architecture demonstrates a substantial advancement in the protection of digital infrastructure against hostile activity. The application of AI powered model into the Cyber security threat detection will be a good advancement in this our digital age based on the rate the cyber security threats emerges up every now and then. This work has chosen to adopt the work of (Halbouni et al., 2022) who developed a hybrid machine learning model comprising of CNN-LSTM for detection of cyber-attack and then add to it AI powered model.
+CHAPTER FOUR
+SYSTEM DESIGN AND IMPLEMENTATION
+4.1System Design
+System design entails bringing the necessary parts of a system, including interfaces, components, models, and architecture, in accordance with the system requirements. Different approaches could be used when designing a system, which could be either top-down or bottom-up, phased or pilot, to harness all the pertinent variables of the system. Variables used in designing a particular system may not fit into designing another system. Each system has its own components or make-ups. Here, the input and output designs of the proposed system are shown in Figures 4.1 and 4.2 below.
+Furthermore, based on the CRISP-DM methodology, the proposed system work flow is depicted in a flowchart as shown in figure 4.4. The flowchart shows the step-by-step process of how to model works to detect cyber-attacks. Start/Input Dataset – here the system starts by receiving raw network data. After inputting the raw data, it passed into the preprocessing stage, where data cleaned and formatted making it ready for analysis. After preprocessing stage, the feature extraction with PCA is done to reduce number of features while retaining relevant information. When the PCA process is done, the detection model (CNN+LSTM) will analyze the data. CNN captures spatial patterns in the network traffic, while, while LSTM captures time-based (sequential) behaviours. Evaluation output – the model decides whether the input is normal or malicious activity. End / Report generation – results are displayed for decision-making.
+4.1.1Input Design
+The input design involves Data preprocessing and Transformation as shown in figure 4.1.
+Raw UNSW-NB15 dataInputData pre-processingDimensionality reductionUsing PCAReshaping data for CNN-LSTM modelSplitting data into training and testing setHandling missing values, encoding categorical variables, standardization and scalingExtraction of important featuresReduction of feature dimensionConvert into 3D tensor shape (samples, Timestamps, features
+Raw UNSW-NB15 data
+Input
+Data pre-processing
+Dimensionality reduction
+Using PCA
+Reshaping data for CNN-LSTM model
+Splitting data into training 
+and testing set
+Handling missing values, encoding categorical variables, standardization and scaling
+Extraction of important features
+Reduction of feature dimension
+Convert into 3D tensor shape (samples, Timestamps, features
+RawrawR
+Figure 4.1 Input design of the PCA-CNN-LSTM Model
+4.1.2Output Design
+The output design of the system involves Prediction and Evaluation as shown in figure 4.2
+Training datasetMake predictionPredict attack or normal trafficPerformance evaluationAccuracy, Precision, Recall, F1-scoreConfusion matrixComparison table
+Training dataset
+Make prediction
+Predict attack or normal traffic
+Performance evaluation
+Accuracy, Precision, Recall, F1-score
+Confusion matrix
+Comparison table
+Figure 4.2Output design of the PCA-CNN-LSTM Model
+4.1.3General System Flowchart
+Fig 4.3  Proposed System Flowchart
+4.2Implementation
+The implementation of the project covered various significant phases, starting with the setup of the development environment, followed by the coding of the machoine learning models and the integration of system components. The proposed PCA-CNN-LSTM model was implemented using Python programming versions3.12.6. Figure 4.3 below shows the python libraries that were imported for the implementation. These codes imports fundamental libraries for data management (NumPy, Pandas), visualization (Matplotlib, Seaborn), preprocessing (StandardScalar, LabelEncoder), dimensionality reduction (PCA), machine learning (train_test_spirit), deep learning (tensorFlow, Kera for CNN-LSTM model), and evaluation metrics (precision, recall, F1-score, confusion matrix), as well as supplementary utilities (requests, io) for data acquisition and manipulation.
+1         import numpy as np
+2      import panda as pd
+3      import matplotlib.pyplot as plt
+4      import seaborn as $n$
+5      from sklearn.preprocessing import StandardScalar, LabelEncoder
+6      from sklearn.decomposition import PCA
+7      from sklearn.model_selection import train_test_split
+8      import tensorflow as tf
+9      from tensorflow.keras.models import sequential
+10    from tensorflow.keras.layers import ConviD, MaxPoolingID,LSTM, Dense, Dropout
+11    from sklearn.metrics import precision_score, recall_score,f1_score, confusion metrix
+12    from tensorflow.keras import sequential, input
+13    import requests
+14    import io
+Figure 4.4 Librarian used for implementation
+Fig. 4.4 Key Areas of Investigation in Predictive Analytics for Cyber Threat Intelligence.
+  4.3    Key Areas of Investigation in Predictive Analytics for Cyber Threat Intelligence.
+The figure below illustrates the primary research themes explored in recent studies. These themes include machine learning algorithms for thereat detection, deep learning for anomaly recognition, real-time data analysis, predictive modeling and the integration of AI with traditional cybersecurity methods, highlighting the respective contribution to enhancing cyber threat intelligence.
+4.4Effectiveness of AI-Driven Approaches in Cybersecurity Scenarios
+The figure below highlights the impact of AI-driven approaches in various cybersecurity scenarios. It presents the results from three case studies: Advanced Persistent Threat (APT) detection with a 92% accuracy rate, anomaly detection in network traffic with a 25% improvement, and real-time phishing attack mitigation with a 30% reduction in response time. These results demonstrate the superior performance of AI techniques over traditional methods, showcasing their potential in enhancing cybersecurity measures.
+92%30%25%Detection Accuracy / Improvement RatePerformance Metrics of AI-Based Cybersecurity Case Studies800204060Percentage (%)Advanced Persistent Threat (APT)Anomaly Detection in network trafficReal-Time Phishing Attack
+92%
+30%
+25%
+Detection Accuracy / Improvement Rate
+Performance Metrics of AI-Based Cybersecurity Case Studies
+80
+0
+20
+40
+60
+Percentage (%)
+Advanced Persistent Threat (APT)
+Anomaly Detection in network traffic
+Real-Time Phishing Attack
+Fig.4.5   Effectiveness of AI-Driven Approaches in Cybersecurity Scenarios.
+4.2.1Dataset Loading
+Def load_unsw_nb15();The UNSW-NB15 dataset was downloaded from GitHub website, precisely from the “ML Projects”, Nir-J repository. The base URL (http://raw.githubusercontent.com/) shows that the file is hosted on GitHub in raw format. The file is stored under the “UNSW_Network_Packet_Classification” directory within that repository.
+“””Download and load UNSW15 dataset”””
+url = https://raw.githubusercontent.com/Nir-J/ML-Projects/master/UNSW_Packet_Classification/UNSW_15_training.set.csv.
+Try:
+Response = requests.get(url,timeout=30)
+Response.raise_for_status()
+ # Debugging Step: Print first 500 characters of the response
+print(“Dataset Preview (first 500 chars):\”, response.text[500])
+ # Read CSV data
+data = pd.read_CSV(io.StringIO(response.text), quotechar=’”’, on_bad_lines=”skip”)
+# Print first few rows for verification
+print(“First few rows of dataset:\n”, data,head())
+    return data
+except (requests.exceptions.timeout, requests.exceptions.RequestException) as e:
+     print (f”Error downloading dataset: (e)”)
+     return None
+Figure 4.5  Dataset Loading
+4.2.3Performance Evaluation of AI Models in Cyber Threats Intelligence.
+Scores      Evaluation Metrics1.00.80.60.40.10.20.920.900.880.890.94AccuracyPrecisionF1-scoreAUC-ROCRecallPerformance Evaluation of AI Models in Cyber Threat Intelligence
+Scores
+      Evaluation Metrics
+1.0
+0.8
+0.6
+0.4
+0.1
+0.2
+0.92
+0.90
+0.88
+0.89
+0.94
+Accuracy
+Precision
+F1-score
+AUC-ROC
+Recall
+Fig 4.6  Metric-based Performance Analysis of AI Techniques in Cybersecurity.
+Fig provides comprehensive assessment of various AI models used in cyber threat intelligence. It evaluates the models based on standard performance metrics, including accuracy, precision, recall (sensitivity), FI-score, and the Area under the Receiver Operating Characteristics Curve (AUC-ROC). These metrics collectively measure the model effectiveness in detecting and predicting cyber threats. By comparing these metrics, then figure highlights the strength and weaknesses of each AI technique, offering insights into their reliability and scalability in real-world cyber security scenarios. This analysis is crucial for selecting the most efficient AI solutions for enhancing cyber defense mechanisms.
+4.2.3Data Preprocessing
+Preprocessing of data entails preparing data for machine learning by handling categorical variables, missing value, extracting labels and features, and dropping irrelevant columns as shown in figure 4.5 below.
+38def preprocess_data(data):
+39  “””Preprocess the dataset by handling categorical data and missing values.”””
+40 if data is None:
+41raise valueError (“Dataset is empty or not loaded correctly.”)
+42
+43# Print dataset columns for debugging
+44print(“Dataset columns:”,listdata.columns)) # Debugging Step
+45
+46# check if ‘label’ or ‘Label’ exists
+47y =data.get(‘label’,data.get(‘Label’, None))
+48 if y is None:
+49      raise keyError (“Column ‘label’ or ‘Label’ not found in the dataset!’)
+50 
+51# Drop unnecessary columns
+52x = data.drop ([“Label’, ‘attack’_cat’], axis=1, errors=’ignore’)
+53
+54# Print first few rows to inform structure
+55print(“Sample Data:\n”, data.head( ))
+56
+57 #Handle categorical variables
+58categorical_cols = x.select_dtypes(include=[‘object’]) columns
+59Ie = LabelEncoder( )
+60for col in categorical_cols:
+61     x[col] = Ie.fit_transform(x[col]. Astype(str))
+63 Handle missing values
+64x = x.fillna(x.mean())
+65
+66return x, y
+Figure 4.7 Implementation of data preprocessing
+4.2.3 Principal Component Analysis (PCA) Implementation
+Principal component analysis is used for dimensionality reduction to remove irrelevant or redundant features and prevent overfitting. Based on PCA implementation in the PCA-CNN-LSTM model, the key components involved are:
+1.Standardization (feature scaling): The PCA requires features to be on the same scale to ensure fair variance comparison. Standardization (Z-score normalization).
+2.Select Principal components (Dimensionality Reduction): To top K principal component (PCs) that captures the most variance is selected. This reduces data dimensionality while preserving key information.
+3.Explained Variance Ratio: For measuring the variance that each principal component retains and to decide how many components to keep for best data representation.
+Figure 4.8 Explained variance and cumulative explained variance plots
+To understand how PCA performed dimensionality reduction while preserving most of the information, the explained variance and cumulative is visualized as shown in figure 4.3.
+Explained variance plot shows how much variance each principal component retained, each bar represent captured PC. The first few components retained the most variance, and it decreased gradually. In cumulative explained variance, the red curve indicates how variance accumulates as more principal components are included. About 30 components captured 93% of the variance, showing that dimensions can be reduced from 45 to -30 with minimal information.
+ #   Define apply_pca( ) before calling it 
+def apply_pca(x, n_components=20):
+Scalar = StandardScalar( )
+X_scaled = scaler.fit_transform (x)
+X_pca = pca.fit_transform (x_scaled)
+            return X_pca, pca.explained_variance_ratio.
+The PCA reduced the dimensional input to smaller number of components while preserving 93% of the variance. The model focused on the most significant features rather than all the original 45 features. The reduced dataset is now reshaped into suitable format for CNN an LSTM processing.
+After applying PCA, the dataset was prepared for CNN-LSTM model building by creating time-series sequences suitable for LSTM networks.
+4.2.4Model training
+The model processing as shown in figure 4 below, consist of three key sections:
+1.CNN layer (feature extraction): ConvID layers detect local patterns in the time-series
+Data, the first convolution has 64 filters with a kernel size of 3 and the second convolution has 128 filters for deeper feature extraction. MaxPoolingID(poop_siz=2) reduces dimensionality, improving computational efficiency and preventing overfitting.
+2.LSTM layers (Temporal dependencies): The first LSTM layer has 100 units and return_sequences = True to pass sequence information to the next LSTM layer and the second LSTM layer has 50 units and does not return sequences.
+3.Fully Connected (Dense) Layers: A dense layer with 50 neurons and ReLU activation processes extracted features, the dropout (0.3) randomly disable 30% of neurons to prevent overfitting. And the final dense layer has 1 neuron with sigmoid activation for binary classification (output between 0 and 1).
+Model compilation comprises of the Adaptive Moment Estimation an Optimizer for efficient 
+training, Loss function for suitable binary classification and metric for accuracy. 
+def build_hybrid_model (input_shape);
+Creates a hybrid CNN-LSTM model for time-series classification.
+model = sequential ( [
+Input (shape = input_shape),
+  #  CNN layers
+ConviD(filters=64, kernel_size=3, activation=’relu’),
+MaxPoolingID(pool_size=2),
+ConviD (filters=128, kernel_size=3, activation=’relu’)
+MaxPoolingID(pool_size=2),
+ 
+ # LSTM Layers
+LSTM(100, return_sequences=True)
+LSTM(50),
+# Dense layers
+Dense(50, activation =’relu’),
+Dropout(0.3),
+Dense(1, activation=’sigmoid’) # Binary classification
+] )
+model.compile(optimizer =’adam’,
+Loss =’binary_crossentropy’,
+Metrics =[‘accuracy’])
+return model
+The PCA-CNN-LSTM was trained for 10 epochs, table 4.2 shows the different results of each epoch. The model achieved over 95% accuracy as a strong performance while the loss decreases steadily. Accuracy improved from 93.92% (Epoch 1) to 95.64% (Epoch 10).
+Fig. 4.9 Graph representing model training processes
+Table 4.3   Training Progress of the PCA-CNN-LSTM
+Epoch        Training Accuracy         Training                Validation                   Validation
+                                                          Loss                       Accuracy                    Loss
+1.                0.9392                             0.1607                    0.9513                        0.1159
+2.                0.9518                             0.1173                    0.9531                        0.1141
+3.                 0.9530                            0.1091                    0.9542                        0.1052
+4.                 0.9520                            0.1046                    0.9522                        0.1012
+5.                 0.9526                            0.1015                    0.9431                        0.1080
+6.                 0.9544                            0.0966                     0.9546                       0.1041
+7.                 0.9540                            0.0946                     0.9527                       0.1064
+8.                 0.9561                            0.0903                      0.9540                       0.1007
+9.                 0.9546                            0.0912                      0.9542                       0.1016
+10.               0.9564                            0.0877                      0.9541                        0.1155
+Figure 4.10 Graphs representing Model Training processes
+Left Plot: Model: Model Loss (Training and Validation Loss)
+Y-axis (Loss) Measures the inconsistency in the model’s predictions, while the x-axis (Epochs)
+Measures the number of training phases. The Solid Blue Line (Train Loss) indicates a loss on the training dataset.
+The Dash Orange Line (Validation Loss) indicates the loss on the validation dataset. The training loss continually diminishes, which is expected, as the model learns and the validation loss initially declines but thereafter swings, suggesting potential overfitting after several epochs.
+Right Plot: Model Accuracy (Training and Validation Accuracy)
+Y-axis (Accuracy) is the percentage of accuracy classified samples, while x-axis (Epochs) is the number of training phases. The Solid Blue Line (Training Accuracy) indicates Precision on the training dataset. The Dashed Orange Line (Validation Accuracy) represents the accuracy on the validation dataset. The training accuracy progressively rises, indicating that the model is learning. The validation accuracy increases but varies, remaining near the training accuracy. This suggests that the model generalizes well but may need fine-tuning. The model has excellent accuracy (~95.6%) and minimal loss, signifying effective training. There was no significant overfitting that is observed, as the training and validation curves stay closely aligned.
+4.2.5Confusion Matrix
+A confusion matrix is a tool used for performance evaluation on classification models. Confusion matrix shows the number of correct and incorrect predictions in different categories.
+Table 4.4 Confusion matrix results.
+Actual/Predicted
+Normal
+Attack
+Normal
+10,256 True Positive (TP)
+935 False Positive (FP)
+Attack
+684 False Negatives (FN)
+23,192 True Negative (TN)
+True Positives (TP) is equal to 10,256 shows that the model correctly classified 10,256 normal instances as normal.
+True Negatives (TN) is equal to 23,192 which mean that the model correctly identified 23,192 attack instances as attacks.
+False Positives (FP) = 935 shows that the model incorrectly classified 935 normal instances as attacks (Type I Error).
+False Negatives (FN) – 684, shows that the model incorrectly classified 864 attack instances as normal (Type II Error).
+Fig 4.10Confusion matrix
+14.2.6  Performance Evaluation
+Accuracy:
+Accuracy =   TP + TN= 23192+10256= 33448= 0.9589 = 95%
+TP +TN+FP+FN         23192+10256+935+684   34867
+The model is about 95.89% accurate in classifying network traffic, the percentage of correctly classified samples.
+Precision: This is attack detection accuracy.
+Precision   =   TP= 23192    =    33192    = 0.9612 = 96.12%
+TP + FP                   23192 + 935   24127
+This shows that 96.12% attack predictions were actually attacks
+Recall: This is the attack detection rate, sensitivity.
+Recall     TP= 23192    =    23192    = 0.9713 = 97.13%
+TP + FN                   23192 + 684   23876
+Actual attacks detected correctly were 97.13%
+FI –Score: This balances precision and recall. 
+FI = 2 x Precision x Recall = 2 x 0.9612 x 0.9713  = 2 x 0.9336  = 0.9663  = 96.63%. FI-score 
+  Precision + Recall         0.912 + 0.9713            1.9325
+Is 96.63%, showing a good balance between precision and recall.
+The model performed well with a high accuracy of 95.89% and correctly classified attacks with 97.13% recall, showing that very few attacks were missed.
+4.2.7Test Plan
+The test plan ensures that the PCA-CNN-LSTM model detects cyber-attacks accurately by evaluating the model’s performance using accuracy, precision, recall, and FI-score performance testing), unit testing (checking preprocessing, PCA, and model layers), and edge case testing (handling missing values and unseen attacks). This aim is to confirm that the model generalizes well to real-world data without overfitting or bias. Test plan ensures that the model is reliable, efficient and deployable
+Table 4.5 Test plan
+Test Case ID
+Test Category
+Test Scenarios
+Expected Outcome
+Actual Outcome
+1
+Load UNSW-NB15 dataset
+Dataset should be correctly loaded and displayed
+Dataset displayed
+Dataset Preview shown
+2
+Data Preprocessing
+Make sure that missing values and categorical features are handled well
+Data is cleaned with no missing values or categorical inconsistencies
+Handled values using .fillna()
+3
+Implementation of PCA
+Verifying if PCA reduced dimensionality while retaining important variance
+PCA explains 93% of the variance
+PCA explained variance = 93%
+4.
+PCA-CNN-LSTM model Training
+Train PCA-CNN-LSTM model for 10 epochs
+Model achieves high accuracy on training and validation
+Accuracy improved to 93.38%
+5.
+Model Evaluation
+Compute accuracy, precision, recall and FI-score on test data
+Accuracy =95.3%,
+Precision = 96.12%
+Recall = 97.13%, FI-score = 96.63%
+Accuracy =95.3%,
+Precision = 96.12%
+Recall = 97.13%, FI-score = 96.63%
+6.
+Performance Time
+Measure Training and prediction time
+Training time = 40s per epochs, prediction time = 6s
+Training time =40s per epoch, prediction time=6s
+7.
+Handle unseen data categories
+Test model on unseen attack categories
+Model maintains high performance for new attacks
+Validation needed.
+8.
+Test and real network traffic
+Ensure model handles large dataset efficiency
+No memory overflow, stable performance
+Real-world testing needed.
+4.2.8User Testing
+User testing plan describes how users (Network Security Teams) will interact with the PCA-CNN-LSTM model to detect cyber-attacks in real-time. It involves the real user interact with a digital prototype or system to evaluate its usability, find design flaws and validate requirements before full deployment. It also involves gathering user’s feedback and evaluating the user experience of the system application, websites, mobile app or other physical devices.
+The role of user testing in the program analysis and design is to validate the requirements, and ensuring that the design matches the actual user needs rather than developers assumptions. It also reduces cost in implementation and improves interaction between user interfaces and user experience UX.
+Table 4.6 User Testing
+Steps
+Action
+Expected Outcome
+1
+Load network traffic data (UNSW-NB15
+Data is loaded and displayed
+2
+Preprocess the loaded data using PCA
+Data is transformed, reducing dimensionality while retaining key features
+3.
+Train PCA-CNN-LSTM model
+Model predicts the likelihood of an attack
+4.
+Classify traffic
+As Normal or Attack
+5.
+Trigger alert (Upon detection of an assault)
+Document and attack and inform the administrator
+6.
+Store Outcome
+Save documents for forensic examination.

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Powered Cybersecurity NOC/SOC Dashboard</title>
+  
+  <!-- Design System CSS Modules -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- vis-network standalone (local offline bundle) -->
+  <script src="assets/vis-network.min.js"></script>
+</head>
+<body>
+
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-title">
+        <span style="font-size: 1.3rem;">🛡️</span>
+        <span>AI-POWERED CYBERSECURITY</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-left: 6px;">| NOC/SOC Threat Operations Console</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- Operator Identity (Directly aligns with Chapter 3 Section 3.3.6 Use Case) -->
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; background: var(--bg-surface-elevated); padding: 4px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+        <span style="color: var(--text-secondary);">👤 Operator:</span>
+        <span style="color: var(--accent-cyan); font-weight: 700;">Security Administrator (SOC Team)</span>
+        <span class="badge badge-portscan" style="font-size: 0.65rem;">ADMIN</span>
+      </div>
+
+      <!-- Real-time WebSocket Status Badge -->
+      <div id="ws-status-badge" class="badge-live">
+        ● LIVE
+      </div>
+    </div>
+  </header>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    
+    <!-- Left Navigation Rail -->
+    <nav class="nav-rail">
+      <button class="nav-item active" title="SOC Overview" aria-label="SOC Overview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </button>
+      <button class="nav-item" title="Topology Graph" aria-label="Topology Graph">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <button class="nav-item" title="Threat Alerts" aria-label="Threat Alerts">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+      <button class="nav-item" title="Audit Trail" aria-label="Audit Trail">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </button>
+    </nav>
+
+    <!-- Main Workspace Content Area -->
+    <main class="main-content">
+
+      <!-- 1. Top SLA / KPI Strip -->
+      <section class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-left">
+            <span class="kpi-title">Incoming Packets/sec</span>
+            <span class="kpi-val" id="kpi-packets-val">12,632</span>
+          </div>
+          <svg class="kpi-sparkline" id="sparkline-pkts"></svg>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-left">
+            <span class="kpi-title">Unique Source IPs</span>
+            <span class="kpi-val" id="kpi-ips-val">2,533</span>
+          </div>
+          <svg class="kpi-sparkline" id="sparkline-ips"></svg>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-left">
+            <span class="kpi-title">Active Threats (Alerts)</span>
+            <span class="kpi-val amber" id="kpi-alerts-val">47</span>
+          </div>
+          <svg class="kpi-sparkline" id="sparkline-alerts"></svg>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-left">
+            <span class="kpi-title">Threat Level Index</span>
+            <span class="kpi-val crimson" id="kpi-threat-val">4.2 <span style="font-size:0.75rem; color:#ff3366;">HIGH</span></span>
+          </div>
+          <svg class="kpi-sparkline" id="sparkline-threat"></svg>
+        </div>
+      </section>
+
+      <!-- 2. Central 12-Column Grid -->
+      <section class="workspace-grid">
+        
+        <!-- Left Column: Packet Stream Terminal & Alerts -->
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="card" style="flex: 1;">
+            <div class="card-header">
+              <div class="card-title">
+                <span>📡 Network Packet Stream Terminal</span>
+              </div>
+              <span class="badge badge-clean">LIVE FLOW</span>
+            </div>
+            <div class="card-body" style="padding: 8px;">
+              <div class="packet-terminal">
+                <div class="packet-row header">
+                  <div>Time</div>
+                  <div>Source</div>
+                  <div>Dest</div>
+                  <div>Proto</div>
+                  <div>Len</div>
+                  <div style="text-align: right;">Verdict</div>
+                </div>
+                <div id="packet-terminal-body">
+                  <!-- Live packets appended here -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Alert Feed -->
+          <div class="card" style="height: 220px;">
+            <div class="card-header">
+              <div class="card-title">
+                <span>🚨 Active Threat Alerts</span>
+              </div>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">Real-time Escalate</span>
+            </div>
+            <div class="card-body" style="padding: 10px;">
+              <div class="alert-feed" id="alert-feed">
+                <!-- Alerts rendered here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Column: Node Topology & Threat Map -->
+        <div class="card" id="card-topology">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🕸️ Node Topology & Threat Map</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 0.72rem; color: var(--accent-cyan);">Click Node to Quarantine</span>
+              <button class="btn-icon" id="btn-fullscreen-topology" title="Toggle Fullscreen Map" aria-label="Toggle Fullscreen Map">
+                <svg id="icon-fs-enter" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                </svg>
+                <svg id="icon-fs-exit" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                  <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+                </svg>
+                <span id="label-fs" style="font-size: 0.72rem; font-weight: 600; margin-left: 4px;">Fullscreen</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-body" style="padding: 10px; display: flex; flex-direction: column;">
+            <!-- vis-network canvas -->
+            <div id="topology-container"></div>
+            
+            <!-- AI Detection Pipeline HUD (PhD Defense Core Contribution) -->
+            <div class="ai-hud-container" id="ai-pipeline-hud">
+              <div class="ai-hud-header">
+                <span class="ai-hud-title">⚡ REAL-TIME AI INFERENCE PIPELINE (UNSW-NB15)</span>
+                <span class="ai-hud-badge" id="hud-pipeline-status">● MODEL ACTIVE</span>
+              </div>
+              <div class="ai-hud-pipeline">
+                <!-- Step 1: Flow Ingestion -->
+                <div class="hud-step" id="hud-step-flow">
+                  <div class="hud-step-num">01. FLOW INGESTION</div>
+                  <div class="hud-step-label" id="hud-flow-ip">192.168.1.105 → 10.0.0.1</div>
+                  <div class="hud-step-meta" id="hud-flow-proto">TCP | 1,420 B</div>
+                </div>
+
+                <div class="hud-arrow">➔</div>
+
+                <!-- Step 2: PCA Reduction -->
+                <div class="hud-step" id="hud-step-pca">
+                  <div class="hud-step-num">02. PCA REDUCTION</div>
+                  <div class="hud-step-label">42 → 22 Components</div>
+                  <div class="hud-step-meta">95.6% Variance Retained</div>
+                </div>
+
+                <div class="hud-arrow">➔</div>
+
+                <!-- Step 3: CNN-LSTM Classification -->
+                <div class="hud-step" id="hud-step-model">
+                  <div class="hud-step-num">03. CNN-LSTM MODEL</div>
+                  <div class="hud-step-label" id="hud-model-score">Score: 0.024</div>
+                  <div class="hud-step-meta" id="hud-model-verdict">CLEAN TRAFFIC</div>
+                </div>
+
+                <div class="hud-arrow">➔</div>
+
+                <!-- Step 4: Routing & Mitigation -->
+                <div class="hud-step" id="hud-step-route">
+                  <div class="hud-step-num">04. SECURE ROUTE</div>
+                  <div class="hud-step-label" id="hud-route-dest">FORWARD TO SERVER-01</div>
+                  <div class="hud-step-meta" id="hud-route-action">TRUST: 0.95 (NOMINAL)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selected Node Inspector Drawer -->
+            <div class="inspector-box" id="node-inspector-box">
+              <div style="color: var(--text-muted); font-size: 0.8rem; text-align: center;">Click any node on the topology map to inspect routing details.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Threat Simulation & ML Models -->
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <!-- 1-Click Attack Simulation -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <span>⚡ Threat Simulation & Testing</span>
+              </div>
+              <span class="badge badge-exploit">DEFENSE DEMO</span>
+            </div>
+            <div class="card-body">
+              <div class="sim-grid">
+                <button class="btn-cyber danger" id="btn-sim-dos">
+                  <span>💥</span> Inject DoS Flood
+                </button>
+                <button class="btn-cyber" id="btn-sim-scan">
+                  <span>🔍</span> Simulate Port Scan
+                </button>
+                <button class="btn-cyber danger" id="btn-sim-exploit">
+                  <span>🔓</span> Inject Exploit Payload
+                </button>
+                <button class="btn-cyber success" id="btn-sim-benign">
+                  <span>🛡️</span> Benign Web Traffic
+                </button>
+                <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 6px 0;">
+                <button class="btn-cyber" id="btn-sim-stream" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">
+                  <span>🚀</span> Accelerate Packet Stream (2x)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ML Model Registry Status -->
+          <div class="card" style="flex: 1;">
+            <div class="card-header">
+              <div class="card-title">
+                <span>🧠 Model Registry & Status</span>
+              </div>
+              <span class="badge badge-clean">v2.1 ONLINE</span>
+            </div>
+            <div class="card-body">
+              <div id="model-chips" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Model chips loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 3. Bottom Full-Width Audit Log Section -->
+      <section class="bottom-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📋 Cryptographic Audit Trail & Security Incident Log</span>
+            </div>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">Immutable Forensic Record</span>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 110px;">ID</th>
+                    <th style="width: 170px;">Timestamp (UTC)</th>
+                    <th style="width: 180px;">Actor / Entity</th>
+                    <th style="width: 170px;">Action</th>
+                    <th style="width: 200px;">Target Resource</th>
+                    <th>Forensic Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-body">
+                  <!-- Audit logs rendered here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Main ES Module Bootstrap -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
